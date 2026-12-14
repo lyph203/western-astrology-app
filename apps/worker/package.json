@@ -1,0 +1,28 @@
+{
+  "name": "@western-astro/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --config ../../eslint.config.mjs src",
+    "test": "vitest run",
+    "etl:backfill": "node dist/cli.js backfill",
+    "etl:verify": "node dist/cli.js verify",
+    "etl:integrity-sync": "node dist/cli.js integrity-sync",
+    "etl:cache-cleanup": "node dist/cli.js cache-cleanup",
+    "etl:version-rebuild": "node dist/cli.js version-rebuild",
+    "etl:start-scheduler": "node dist/cli.js start-scheduler",
+    "start": "node dist/cli.js start-scheduler"
+  },
+  "dependencies": {
+    "@western-astro/core": "*",
+    "@western-astro/db": "*",
+    "croner": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.12",
+    "tsx": "^4.19.2"
+  }
+}

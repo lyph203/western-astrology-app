@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: western-astro-pg16
+    environment:
+      POSTGRES_DB: western_astro
+      POSTGRES_USER: western_astro
+      POSTGRES_PASSWORD: western_astro
+    ports:
+      - "5434:5432"
+    volumes:
+      - western_astro_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U western_astro -d western_astro"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  western_astro_pgdata:
